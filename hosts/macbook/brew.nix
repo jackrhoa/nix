@@ -12,6 +12,7 @@
       "Tailscale" = 1475387142;
       "Wipr" = 1662217862;
       "Xcode" = 497799835;
+      "CSE" = 6445840140;
     };
 
     casks = [
@@ -20,6 +21,7 @@
       "signal"
       "tor-browser"
       "spotify"
+      "wifiman"
     ];
 
     onActivation = {
