@@ -17,6 +17,7 @@
     yubico-piv-tool
     zstd
     unzip
+    openssl
     openssh
     eza-local 
     short
