@@ -5,6 +5,6 @@
     typst
     tdf
     texlive.pkgs.latexmk
-    texlive.combined.scheme-medium
+    texliveMedium
   ];
 }

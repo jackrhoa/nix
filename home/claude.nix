@@ -15,7 +15,7 @@ in
         || echo "claude code install failed, skipping"
     fi
   '';
-  home.extraActivationPath = [ pkgs.curl ] ++ lib.optional pkgs.stdenv.isDarwin pkgs.perl;
+  home.extraActivationPath = [ pkgs.curl ] ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin pkgs.perl;
 
   home.file.".claude/statusline.sh".source = "${statusline}/bin/claude-statusline";
 

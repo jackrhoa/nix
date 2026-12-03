@@ -21,7 +21,7 @@
   };
 
   programs.zsh.shellAliases.nrs = 
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "sudo darwin-rebuild switch"
     else "sudo nixos-rebuild switch --flake ~/.config/nix#desktop";
 }
