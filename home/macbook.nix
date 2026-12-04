@@ -16,6 +16,7 @@
   home.packages = [ 
     pkgs.unstable.swiftbar
     pkgs.tor
+    pkgs.cmux
     ];
 
   programs.zsh.shellAliases = {
