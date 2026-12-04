@@ -36,6 +36,7 @@ in
   home.packages = [ pkgs.tailscale ];
 
   services.rex.enable = true;
+  programs.rex.sshGuard = false;
 
   systemd.user.services.taildrop = {
     Unit = {
