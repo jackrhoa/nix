@@ -2,7 +2,9 @@
   description = "Jack's nix config";
 
   inputs = {
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    determinate = {
+      url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    };
     nixpkgs-nixos.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -24,14 +26,17 @@
       url = "github:jackrhoa/url-shortener/main";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
-  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener }:
+  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, rex }:
     let
       hmConfig = user: hostModule: {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
         home-manager.backupFileExtension = "hm-bak";
+        home-manager.sharedModules = [ rex.homeManagerModules.default ];
         home-manager.users.${user}.imports = [
           ./home
           hostModule

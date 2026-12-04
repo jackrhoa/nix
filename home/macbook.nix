@@ -11,6 +11,8 @@
     initContent = builtins.readFile ./zshrc;
   };
 
+  programs.rex.enable = true;
+
   home.packages = [ 
     pkgs.unstable.swiftbar
     pkgs.tor

@@ -35,6 +35,8 @@ in
   ];
   home.packages = [ pkgs.tailscale ];
 
+  services.rex.enable = true;
+
   systemd.user.services.taildrop = {
     Unit = {
       Description = "Receive Taildrop files and copy images to the clipboard";

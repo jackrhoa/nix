@@ -63,6 +63,7 @@
     description = "Jack";
     shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" "openrazer" "docker" ];
+    linger = true;
     packages = [ pkgs.unstable.spotify ];
   };
 
