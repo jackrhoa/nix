@@ -25,6 +25,7 @@
     gws
     google-cloud-sdk
     gh
+    gh-stack
     dig
     git-filter-repo
     awscli2
@@ -37,4 +38,6 @@
     pkgs.unstable.exiftool
     # pkgs.unstable.chromium
   ];
+
+  xdg.dataFile."gh/extensions/gh-stack/gh-stack".source = "${pkgs.gh-stack}/bin/gh-stack";
 }
