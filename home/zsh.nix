@@ -22,7 +22,7 @@
 
   programs.zsh.shellAliases.nrs = 
     if pkgs.stdenv.hostPlatform.isDarwin
-    then "sudo darwin-rebuild switch"
+    then "sudo darwin-rebuild switch && printf '\\n\\033[1;33mReminder:\\033[0m check if Rex.app is Nix-packaged yet: https://www.superlogical.com/rex/docs/installation\\n'"
     else "sudo nixos-rebuild switch --flake ~/.config/nix#desktop";
 }
 
