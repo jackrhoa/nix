@@ -35,7 +35,10 @@ in
   ];
   home.packages = [ pkgs.tailscale ];
 
-  services.rex.enable = true;
+  services.rex = {
+    enable = true;
+    extraListen = [ "tailnet://:7297" ];
+  };
   programs.rex.sshGuard = false;
 
   systemd.user.services.taildrop = {

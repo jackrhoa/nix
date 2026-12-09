@@ -28,6 +28,7 @@
   programs.hyprland.withUWSM = true;
 
   services.tailscale.extraSetFlags = [ "--operator=jack" ];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 7297 ];
 
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
