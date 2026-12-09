@@ -37,6 +37,7 @@
     pkgs.unstable.ffmpeg
     pkgs.unstable.exiftool
     pkgs.unstable.google-chrome
+    pkgs.unstable.cf
     # pkgs.unstable.chromium
   ];
 
