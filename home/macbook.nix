@@ -5,7 +5,7 @@
     ./tmux.nix
     ./ghostty.nix
     ./maccy.nix
-    ./rexsurfer.nix
+    # ./rexsurfer.nix
   ];
 
   programs.zsh = {
