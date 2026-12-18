@@ -5,6 +5,7 @@
     ./tmux.nix
     ./ghostty.nix
     ./maccy.nix
+    ./sops.nix
     # ./rexsurfer.nix
   ];
 

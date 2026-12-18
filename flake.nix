@@ -36,6 +36,11 @@
       flake = false;
     };
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rexsurfer = {
       url = "github:grahamc/rex-shellway-surfer";
@@ -43,14 +48,14 @@
     };
   };
 
-  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, autodark, autodark-release, rex, rexsurfer }:
+  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, autodark, autodark-release, rex, rexsurfer, sops-nix }:
     let
       hmConfig = user: hostModule: {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
         home-manager.backupFileExtension = "hm-bak";
         home-manager.sharedModules = [ rex.homeManagerModules.default ];
-        home-manager.extraSpecialArgs = { inherit rexsurfer; };
+        home-manager.extraSpecialArgs = { inherit rexsurfer sops-nix; };
         home-manager.users.${user}.imports = [
           ./home
           hostModule
