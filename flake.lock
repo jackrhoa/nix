@@ -23,10 +23,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797554045,
-        "narHash": "sha256-N6yzLh8RS5TCV07vW5gR43bSGZFJtqXegBl2hxhKWgQ=",
-        "rev": "efc56cce233e551f4a9c0fccdcf32b6cf3b9db6c",
-        "revCount": 1,
+        "lastModified": 1797554385,
+        "narHash": "sha256-OopHss3LcpeRjqoi7xTBWLNMDDl6KTE6AgR2Emj6k8o=",
+        "rev": "a7d249afe4f0c37027756955c15b5a9d18784029",
+        "revCount": 2,
         "type": "git",
         "url": "file:///Users/jackrhoa/code/autodark"
       },
