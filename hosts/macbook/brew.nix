@@ -22,6 +22,7 @@
       "tor-browser"
       "spotify"
       "wifiman"
+      "claude-duet"
     ];
 
     onActivation = {
