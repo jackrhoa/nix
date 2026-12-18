@@ -15,6 +15,8 @@
 
   programs.rex.enable = true;
 
+  home.file.".ssh/libykcs11.dylib".source = "${pkgs.yubico-piv-tool}/lib/libykcs11.dylib";
+
   home.packages = [ 
     pkgs.unstable.swiftbar
     pkgs.tor
