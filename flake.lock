@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797554483,
-        "narHash": "sha256-wwY5q+uFP6mwIg3puIRhxxOV7b5jNwQb5BKN2g6P83s=",
+        "lastModified": 1797554658,
+        "narHash": "sha256-KhJo+mgp2qm5iLOwbiw4ZjjC7MX7zu1jDu9GXaOUpoY=",
         "owner": "jackrhoa",
         "repo": "autodark",
-        "rev": "0e2309930cf7e85feadde9a76bc360cb0063bad0",
+        "rev": "441e2fba7f0dd447ed66d94428f1c392ce25acb6",
         "type": "github"
       },
       "original": {
@@ -35,6 +35,19 @@
         "ref": "main",
         "repo": "autodark",
         "type": "github"
+      }
+    },
+    "autodark-release": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1,
+        "narHash": "sha256-ApZgSwS5S9nbe7Dn38TfhjvCoN1eoEt+kbuauAo0+ak=",
+        "type": "tarball",
+        "url": "https://github.com/jackrhoa/autodark/releases/download/v0.3.0/autodark.zip"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/jackrhoa/autodark/releases/download/v0.3.0/autodark.zip"
       }
     },
     "bdwgc": {
@@ -598,6 +611,7 @@
     "root": {
       "inputs": {
         "autodark": "autodark",
+        "autodark-release": "autodark-release",
         "determinate": "determinate",
         "eza-local": "eza-local",
         "home-manager": "home-manager",

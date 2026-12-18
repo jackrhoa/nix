@@ -31,6 +31,10 @@
       url = "github:jackrhoa/autodark/main";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+    autodark-release = {
+      url = "https://github.com/jackrhoa/autodark/releases/download/v0.3.0/autodark.zip";
+      flake = false;
+    };
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rexsurfer = {
@@ -39,7 +43,7 @@
     };
   };
 
-  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, autodark, rex, rexsurfer }:
+  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, autodark, autodark-release, rex, rexsurfer }:
     let
       hmConfig = user: hostModule: {
         home-manager.useGlobalPkgs = true;
@@ -75,6 +79,14 @@
         nixpkgs.overlays = [ url-shortener.overlays.default ];
       };
 
+      autodarkRelease = { pkgs, ... }: {
+        services.autodark.package = pkgs.runCommand "autodark-release" { meta.mainProgram = "autodark"; } ''
+          mkdir -p $out/Applications $out/bin
+          cp -R ${autodark-release} $out/Applications/autodark.app
+          ln -s ../Applications/autodark.app/Contents/MacOS/autodark $out/bin/autodark
+        '';
+      };
+
       commonModules = [
         unstableOverlay
         ezaLocalOverlay
@@ -89,6 +101,7 @@
           ./hosts/macbook
           determinate.darwinModules.default
           autodark.darwinModules.default
+          autodarkRelease
           home-manager.darwinModules.home-manager
           (hmConfig "jackrhoa" ./home/macbook.nix)
         ] ++ commonModules;
