@@ -28,15 +28,20 @@
     };
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rexsurfer = {
+      url = "github:grahamc/rex-shellway-surfer";
+      flake = false;
+    };
   };
 
-  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, rex }:
+  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, rex, rexsurfer }:
     let
       hmConfig = user: hostModule: {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
         home-manager.backupFileExtension = "hm-bak";
         home-manager.sharedModules = [ rex.homeManagerModules.default ];
+        home-manager.extraSpecialArgs = { inherit rexsurfer; };
         home-manager.users.${user}.imports = [
           ./home
           hostModule

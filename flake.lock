@@ -558,6 +558,22 @@
         "url": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
       }
     },
+    "rexsurfer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797300757,
+        "narHash": "sha256-+mdpiQlMuJqbcAXCjrVYZrHijuzc1/dH4uYHuqXwoeA=",
+        "owner": "grahamc",
+        "repo": "rex-shellway-surfer",
+        "rev": "34a5901b733ea079f40f8394770ed59096b87a67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grahamc",
+        "repo": "rex-shellway-surfer",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "determinate": "determinate",
@@ -569,6 +585,7 @@
         "nixpkgs-ollama": "nixpkgs-ollama",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "rex": "rex",
+        "rexsurfer": "rexsurfer",
         "url-shortener": "url-shortener"
       }
     },

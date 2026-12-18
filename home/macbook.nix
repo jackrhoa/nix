@@ -4,6 +4,7 @@
   imports = [
     ./tmux.nix
     ./ghostty.nix
+    ./rexsurfer.nix
   ];
 
   programs.zsh = {
