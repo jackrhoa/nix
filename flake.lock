@@ -23,16 +23,18 @@
         ]
       },
       "locked": {
-        "lastModified": 1797554385,
-        "narHash": "sha256-OopHss3LcpeRjqoi7xTBWLNMDDl6KTE6AgR2Emj6k8o=",
-        "rev": "a7d249afe4f0c37027756955c15b5a9d18784029",
-        "revCount": 2,
-        "type": "git",
-        "url": "file:///Users/jackrhoa/code/autodark"
+        "lastModified": 1797554483,
+        "narHash": "sha256-wwY5q+uFP6mwIg3puIRhxxOV7b5jNwQb5BKN2g6P83s=",
+        "owner": "jackrhoa",
+        "repo": "autodark",
+        "rev": "0e2309930cf7e85feadde9a76bc360cb0063bad0",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///Users/jackrhoa/code/autodark"
+        "owner": "jackrhoa",
+        "ref": "main",
+        "repo": "autodark",
+        "type": "github"
       }
     },
     "bdwgc": {

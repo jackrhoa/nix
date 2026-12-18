@@ -28,7 +28,7 @@
     };
 
     autodark = {
-      url = "git+file:///Users/jackrhoa/code/autodark";
+      url = "github:jackrhoa/autodark/main";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
