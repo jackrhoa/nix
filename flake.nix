@@ -27,6 +27,11 @@
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
+    autodark = {
+      url = "git+file:///Users/jackrhoa/code/autodark";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rexsurfer = {
       url = "github:grahamc/rex-shellway-surfer";
@@ -34,7 +39,7 @@
     };
   };
 
-  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, rex, rexsurfer }:
+  outputs = { self, determinate, nixpkgs-nixos, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-ollama, nix-darwin, home-manager, eza-local, url-shortener, autodark, rex, rexsurfer }:
     let
       hmConfig = user: hostModule: {
         home-manager.useGlobalPkgs = true;
@@ -83,6 +88,7 @@
         modules = [
           ./hosts/macbook
           determinate.darwinModules.default
+          autodark.darwinModules.default
           home-manager.darwinModules.home-manager
           (hmConfig "jackrhoa" ./home/macbook.nix)
         ] ++ commonModules;

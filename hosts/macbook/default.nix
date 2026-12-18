@@ -2,13 +2,18 @@
   imports = [
     ../../modules/chmod-bpf.nix
     ../../modules/scroll-reverser.nix
-    ../../modules/autodark
     ./distributed-builds.nix
     # Mac apps installed at system level
     ./brew.nix
   ];
 
   local.chmodBPF.enable = true;
+
+  services.autodark = {
+    enable = true;
+    darkBelow = 3;
+    lightAbove = 8;
+  };
 
   determinateNix.determinateNixd = {
     builder.state = "enabled";

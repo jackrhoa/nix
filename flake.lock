@@ -16,6 +16,25 @@
         "type": "github"
       }
     },
+    "autodark": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-darwin"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797554045,
+        "narHash": "sha256-N6yzLh8RS5TCV07vW5gR43bSGZFJtqXegBl2hxhKWgQ=",
+        "rev": "efc56cce233e551f4a9c0fccdcf32b6cf3b9db6c",
+        "revCount": 1,
+        "type": "git",
+        "url": "file:///Users/jackrhoa/code/autodark"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///Users/jackrhoa/code/autodark"
+      }
+    },
     "bdwgc": {
       "flake": false,
       "locked": {
@@ -576,6 +595,7 @@
     },
     "root": {
       "inputs": {
+        "autodark": "autodark",
         "determinate": "determinate",
         "eza-local": "eza-local",
         "home-manager": "home-manager",
