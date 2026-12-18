@@ -4,6 +4,7 @@
   imports = [
     ./tmux.nix
     ./ghostty.nix
+    ./maccy.nix
     ./rexsurfer.nix
   ];
 

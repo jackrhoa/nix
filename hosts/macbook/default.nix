@@ -1,7 +1,6 @@
 { ... }: {
   imports = [
     ../../modules/chmod-bpf.nix
-    ../../modules/maccy.nix
     ../../modules/scroll-reverser.nix
     ../../modules/autodark
     ./distributed-builds.nix
