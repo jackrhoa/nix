@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
-    nil
+    nixd
     lua-language-server
     vtsls
     tinymist
