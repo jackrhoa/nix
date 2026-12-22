@@ -2,6 +2,19 @@
   programs.zsh = {
       enable = true;
       history.share = false;
+      initContent = ''
+        nv() {
+          local cd_file=$(mktemp)
+          NVIM_CD_FILE=$cd_file nvim "$@"
+
+          local last_dir=$(cat "$cd_file")
+          rm -f "$cd_file"
+
+          if [[ -d $last_dir ]]; then
+            cd "$last_dir"
+          fi
+        }
+      '';
   };
 
   programs.zsh.shellAliases = {
@@ -13,7 +26,6 @@
     lt = "eza --tree --level=3 --icons=auto --group-directories-first --collapse 'node_modules'";
 
     cl = "claude";
-    nv = "nvim";
 
     jackr = "noglob short";
     

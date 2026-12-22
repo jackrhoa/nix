@@ -9,6 +9,16 @@ vim.lsp.enable('basedpyright')
 
 require("oil").setup()
 
+vim.api.nvim_create_autocmd("VimLeavePre", {
+  callback = function()
+    local f = vim.env.NVIM_CD_FILE
+    local dir = require("oil").get_current_dir()
+    if f and dir then
+      vim.fn.writefile({ dir }, f)
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)
     local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
