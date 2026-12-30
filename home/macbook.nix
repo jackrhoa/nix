@@ -22,6 +22,7 @@
     pkgs.unstable.swiftbar
     pkgs.tor
     pkgs.cmux
+    (pkgs.ugrep.override { createGrepReplacementLinks = true; })
     ];
 
   programs.zsh.shellAliases = {
