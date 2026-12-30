@@ -1,11 +1,15 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
-  statusline = pkgs.writeShellApplication {
-    name = "claude-statusline";
-    runtimeInputs = [ pkgs.jq pkgs.git ];
-    bashOptions = [ ];
-    excludeShellChecks = [ "SC2154" ];
-    text = builtins.readFile ./claude/statusline.sh;
+  statusline = pkgs.rustPlatform.buildRustPackage {
+    pname = "claude-statusline";
+    version = "0.1.0";
+    src = ./claude/statusline;
+    cargoLock.lockFile = ./claude/statusline/Cargo.lock;
+    env = {
+      JJ_BIN = lib.getExe config.programs.jujutsu.package;
+      GIT_BIN = lib.getExe pkgs.git;
+    };
+    meta.mainProgram = "claude-statusline";
   };
 in
 {
@@ -17,7 +21,7 @@ in
   '';
   home.extraActivationPath = [ pkgs.curl ] ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin pkgs.perl;
 
-  home.file.".claude/statusline.sh".source = "${statusline}/bin/claude-statusline";
+  home.file.".claude/statusline.sh".source = lib.getExe statusline;
 
   home.sessionVariables.CLAUDE_CODE_SHELL = "${pkgs.bashInteractive}/bin/bash";
 }
