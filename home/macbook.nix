@@ -6,6 +6,7 @@
     ./ghostty.nix
     ./maccy.nix
     ./sops.nix
+    ./restic.nix
     # ./rexsurfer.nix
   ];
 
