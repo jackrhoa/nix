@@ -61,7 +61,7 @@
             "fetch_ahead_counter": true,
             "ignore_working_copy": false
           },
-          "template": "  {{ .ChangeID }}{{ if .ClosestBookmarks }} {{ .ClosestBookmarks }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }} "
+          "template": "  {{ .ChangeID }}{{ if .ClosestBookmarks }} {{ .ClosestBookmarks }}{{ if gt .AheadCount 0 }}+{{ .AheadCount }}{{ end }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }} "
         },
         {
           "type": "git",
