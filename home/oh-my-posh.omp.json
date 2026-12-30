@@ -118,7 +118,7 @@
             "{{ if gt .Code 0 }}p:red{{ end }}"
           ],
           "options": {
-            "always_enabled": true
+            "always_enabled": false
           },
           "template": " {{ if gt .Code 0 }}{{ else }}{{ end }} "
         }
