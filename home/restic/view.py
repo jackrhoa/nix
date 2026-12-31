@@ -26,6 +26,14 @@ def restic(*args):
     return result.stdout
 
 
+def short_path(path):
+    path = PurePosixPath(path)
+    home = PurePosixPath(os.path.expanduser("~"))
+    if path.is_relative_to(home):
+        return str("~" / path.relative_to(home))
+    return str(path)
+
+
 def list_snapshots():
     return json.loads(restic("snapshots", "--json"))[::-1]
 
@@ -110,9 +118,9 @@ class ResticView(App):
         root = self.query_one(Tree).root
         root.remove_children()
         for snapshot in snapshots:
-            time = snapshot["time"][:19].replace("T", " ")
-            label = f"{time}  {', '.join(snapshot['paths'])}"
-            root.add(label.replace("[", r"\["), data=("snapshot", snapshot["id"]))
+            time = snapshot["time"][:16].replace("T", " ")
+            label = f"{time}  {', '.join(map(short_path, snapshot['paths']))}"
+            root.add(label.replace("[", r"\["), data=("snapshot", snapshot))
 
     def on_tree_node_expanded(self, event):
         node = event.node
@@ -125,7 +133,7 @@ class ResticView(App):
     @work(thread=True)
     def load_entries(self, node, snapshot):
         try:
-            entries = list_entries(snapshot)
+            entries = list_entries(snapshot["id"])
         except (OSError, RuntimeError) as error:
             self.call_from_thread(self.reset_snapshot, node, snapshot)
             self.call_from_thread(self.fail, error)
@@ -139,15 +147,27 @@ class ResticView(App):
 
     def add_entries(self, node, snapshot, entries):
         node.remove_children()
-        folders = {PurePosixPath("/"): node}
+        roots = {PurePosixPath(path) for path in snapshot["paths"]}
+        folders = {path: node for path in roots if path == PurePosixPath("/")}
         for entry in entries:
             path = PurePosixPath(entry["path"])
-            parent = folders[path.parent]
-            label = path.name.replace("[", r"\[")
-            if entry["type"] == "dir":
+            is_folder = entry["type"] == "dir"
+            if path.parent in folders:
+                parent, label = folders[path.parent], path.name
+            elif path in roots and is_folder and len(roots) == 1:
+                folders[path] = node
+                continue
+            elif path in roots:
+                parent, label = node, short_path(path)
+            else:
+                continue
+            label = label.replace("[", r"\[")
+            if is_folder:
                 folders[path] = parent.add(label, data=("dir",))
             else:
-                parent.add_leaf(label, data=("file", snapshot, entry["path"]))
+                parent.add_leaf(label, data=("file", snapshot["id"], entry["path"]))
+        if not node.children:
+            node.add_leaf("No files")
         while len(node.children) == 1 and node.children[0].allow_expand:
             node = node.children[0]
             node.expand()
