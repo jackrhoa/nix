@@ -16,6 +16,7 @@
   };
 
   programs.rex.enable = true;
+  programs.rex.sshGuard = false;
 
   home.file.".ssh/libykcs11.dylib".source = "${pkgs.yubico-piv-tool}/lib/libykcs11.dylib";
 
