@@ -27,6 +27,7 @@
     gh
     gh-stack
     dig
+    nmap
     git-filter-repo
     awscli2
     ssm-session-manager-plugin # required for awscli2
