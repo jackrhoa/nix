@@ -4,6 +4,7 @@
 
     masApps = {
       "Bitwarden" = 1352778147;
+      "DaVinci Resolve" = 571213070;
       "Keynote" = 361285480;
       "iMovie" = 408981434;
       "Microsoft Excel" = 462058435;
