@@ -25,6 +25,7 @@
     pkgs.tor
     pkgs.cmux
     pkgs.unstable.secretive
+    pkgs.unstable.chatgpt
     (pkgs.ugrep.override { createGrepReplacementLinks = true; })
     ];
 
