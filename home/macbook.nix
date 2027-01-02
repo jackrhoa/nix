@@ -24,6 +24,7 @@
     pkgs.unstable.swiftbar
     pkgs.tor
     pkgs.cmux
+    pkgs.unstable.secretive
     (pkgs.ugrep.override { createGrepReplacementLinks = true; })
     ];
 
