@@ -24,6 +24,12 @@
       "spotify"
       "wifiman"
       "claude-duet"
+      "claude"
+      "brave-browser"
+      "element"
+      "yubico-authenticator"
+      "rex-app"
+      "zoom"
     ];
 
     onActivation = {
